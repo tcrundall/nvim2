@@ -6,6 +6,7 @@ return {
     "nvim-telescope/telescope.nvim",
   },
   config = function()
+    local orig_root = nil
     require("nvim-tree").setup({
       sync_root_with_cwd = true,
       actions = {
@@ -33,6 +34,21 @@ return {
     vim.keymap.set("n", "<leader>tl", function()
       api.tree.find_file({ open = true })
     end, { desc = "[T]ree [L]ocate current file" })
+
+    vim.keymap.set("n", "<leader>tL", function()
+      if orig_root == nil then
+        orig_root = vim.fn.getcwd()
+      end
+      api.tree.find_file({ open = true, update_root = true })
+    end, { desc = "[T]ree [LL]ocate current file, changing root if necessary" })
+
+    vim.keymap.set("n", "<leader>tr", function()
+      if orig_root ~= nil then
+        api.tree.close()
+        api.tree.open({ path = orig_root })
+      end
+      orig_root = nil
+    end, { desc = "[T]ree [R]eset to cwd" })
 
     vim.keymap.set("n", "<leader>tf", function()
       api.tree.find_file({ open = true, update_root = true })
