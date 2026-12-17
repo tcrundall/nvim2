@@ -139,11 +139,9 @@ return {
         -- passing config.capabilities to blink.cmp merges with the capabilities in your
         -- `opts[server].capabilities, if you've defined it
         config.capabilities = require("blink.cmp").get_lsp_capabilities(config.capabilities)
-        vim.lsp.config(server, config)
-        -- TODO: Can also provide a list of servers and enable in one go,
-        -- can also enable dynamically, e.g. could write a user function that disables
-        -- a certain LSP for a nvim session
-        vim.lsp.enable(server)
+        -- vim.lsp.enable() replaces the deprecated lspconfig[server].setup()
+        -- (the old require('lspconfig') framework is removed in nvim-lspconfig v3.0.0)
+        vim.lsp.enable(server, config)
       end
 
       vim.api.nvim_create_autocmd("LspAttach", {
