@@ -12,6 +12,7 @@ local base_servers = {
       },
     },
   },
+  gopls= {},
   lua_ls = {},
   pyright = {},
   zls = {},
