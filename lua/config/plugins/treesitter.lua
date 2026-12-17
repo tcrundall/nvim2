@@ -1,38 +1,29 @@
 return {
   "nvim-treesitter/nvim-treesitter",
+  -- Full rewrite for Neovim 0.12+; the old `master` branch is obsolete and
+  -- incompatible with 0.12's query API (predicate/directive handlers now
+  -- receive capture ids mapped to *lists* of nodes, which broke the old
+  -- `set-lang-from-info-string!` handler -> "attempt to call method 'range'
+  -- (a nil value)" on markdown code fences). See nvim-treesitter issue #8618.
+  branch = "main",
+  lazy = false, -- the new plugin does not support lazy loading
+  build = ":TSUpdate",
   config = function()
-    ---@diagnostic disable-next-line: missing-fields
-    require("nvim-treesitter.configs").setup({
-      -- A list of parser names, or "all"
-      -- ensure_installed = { "lua", "go", "python", "c_sharp" },
-      ensure_installed = {},
+    require("nvim-treesitter").setup({})
 
-      -- Install parsers synchronously (only applied to `ensure_installed`)
-      sync_install = false,
-
-      -- Automatically install missing parsers when entering buffer
-      auto_install = false, -- broken on my mac
-
-      highlight = {
-        -- `false` will disable the whole extension
-        enable = true,
-
-        -- Setting this to true will run `:h syntax` and tree-sitter at the same time.
-        -- Set this to `true` if you depend on 'syntax' being enabled (like for indentation).
-        -- Using this option may slow down your editor, and you may see some duplicate highlights.
-        -- Instead of true it can also be a list of languages
-        additional_vim_regex_highlighting = true,
-      },
-      incremental_selection = {
-        enable = true,
-        keymaps = {
-          init_selection = "<leader>v",
-          node_incremental = "<leader>k",
-          scope_incremental = "<leader>h",
-          node_decremental = "<leader>j",
-        },
-      },
-      textobjects = { enable = true }, -- TODO: Understand what this is used for
+    -- Enable treesitter highlighting for any filetype that has a parser
+    vim.api.nvim_create_autocmd("FileType", {
+      desc = "Start treesitter highlighting",
+      group = vim.api.nvim_create_augroup("treesitter-start", { clear = true }),
+      pattern = "*",
+      callback = function()
+        -- get_parser() returns nil + message (no error) when no parser
+        -- exists for the filetype; only start then.
+        local ok, _ = pcall(vim.treesitter.get_parser, 0)
+        if ok then
+          vim.treesitter.start()
+        end
+      end,
     })
   end,
 }
