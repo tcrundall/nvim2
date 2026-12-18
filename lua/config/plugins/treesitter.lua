@@ -16,12 +16,11 @@ return {
       desc = "Start treesitter highlighting",
       group = vim.api.nvim_create_augroup("treesitter-start", { clear = true }),
       pattern = "*",
-      callback = function()
-        -- get_parser() returns nil + message (no error) when no parser
-        -- exists for the filetype; only start then.
-        local ok, _ = pcall(vim.treesitter.get_parser, 0)
-        if ok then
-          vim.treesitter.start()
+      callback = function(args)
+        -- get_parser() returns nil + message (it does not error) when no
+        -- parser exists for the filetype; only start treesitter then.
+        if vim.treesitter.get_parser(args.buf) then
+          vim.treesitter.start(args.buf)
         end
       end,
     })
