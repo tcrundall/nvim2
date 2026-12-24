@@ -27,6 +27,7 @@ local dark_hls = {
   ["@comment"] = { fg = "#999999" },
   ["@comment.documentation"] = { fg = "#999999" },
   ["@markup.strong"] = { fg = "Red" },
+  ["@markup.strikethrough"] = { fg = "#AA0000" },
   ["@markup.italic"] = { fg = "Orange" },
   DiagnosticUnnecessary = { bg = "#333333" },
   WinSeparator = { bg = dark_border },
@@ -53,6 +54,14 @@ local light_hls = {
   LineNrBelow = { fg = "#777777" },
 }
 
+local function set_custom_matches()
+  vim.fn.matchadd("CheckMark", "✓")
+  vim.api.nvim_set_hl(0, "CheckMark", { fg = "Green", bold = true })
+
+  vim.fn.matchadd("CrossMark", "✗")
+  vim.api.nvim_set_hl(0, "CrossMark", { fg = "Red", bold = true })
+end
+
 --- Extend highlight groups with custom colours
 local function update_highlight_groups(highlight_groups)
   for name, opts in pairs(highlight_groups) do
@@ -60,6 +69,8 @@ local function update_highlight_groups(highlight_groups)
     local hl_new = vim.tbl_extend("force", hl, opts)
     vim.api.nvim_set_hl(0, name, hl_new)
   end
+
+  set_custom_matches()
 end
 
 local function set_dark_highlight_groups()
@@ -72,6 +83,5 @@ end
 
 M.set_dark_highlight_groups = set_dark_highlight_groups
 M.set_light_highlight_groups = set_light_highlight_groups
-set_dark_highlight_groups()
 
 return M
