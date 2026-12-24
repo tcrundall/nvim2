@@ -1,5 +1,10 @@
 -- highlights
 -- See all highlight groups with :highlight
+-- Inspect the treesitter group with :InspectTree
+-- Inspect the highlight group of current text with :Inspect
+-- Inspect a given highlight group with e.g. :hi @markup.strong
+-- Change an option of a highlight group with e.g. :hi @markup.strong guifg=Red
+-- See :help gui-colors for some example names
 -- Also :help highlight-groups
 
 M = {}
@@ -21,6 +26,8 @@ local light_border = "#FFAAFF"
 local dark_hls = {
   ["@comment"] = { fg = "#999999" },
   ["@comment.documentation"] = { fg = "#999999" },
+  ["@markup.strong"] = { fg = "Red" },
+  ["@markup.italic"] = { fg = "Orange" },
   DiagnosticUnnecessary = { bg = "#333333" },
   WinSeparator = { bg = dark_border },
   StatusLine = { bg = dark_border },
@@ -46,16 +53,21 @@ local light_hls = {
   LineNrBelow = { fg = "#777777" },
 }
 
-local function set_dark_highlight_groups()
-  for name, opts in pairs(dark_hls) do
-    vim.api.nvim_set_hl(0, name, opts)
+--- Extend highlight groups with custom colours
+local function update_highlight_groups(highlight_groups)
+  for name, opts in pairs(highlight_groups) do
+    local hl = vim.api.nvim_get_hl(0, { name = name, create = true })
+    local hl_new = vim.tbl_extend("force", hl, opts)
+    vim.api.nvim_set_hl(0, name, hl_new)
   end
 end
 
+local function set_dark_highlight_groups()
+  update_highlight_groups(dark_hls)
+end
+
 local function set_light_highlight_groups()
-  for name, opts in pairs(light_hls) do
-    vim.api.nvim_set_hl(0, name, opts)
-  end
+  update_highlight_groups(light_hls)
 end
 
 M.set_dark_highlight_groups = set_dark_highlight_groups
