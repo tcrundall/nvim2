@@ -22,11 +22,12 @@ vim.api.nvim_create_autocmd({ "BufEnter", "BufWinEnter" }, {
 
 local dark_border = "#770077"
 local light_border = "#FFAAFF"
+local BRIGHT_GREEN = "#33FF33"
 
 local dark_hls = {
   ["@comment"] = { fg = "#999999" },
   ["@comment.documentation"] = { fg = "#999999" },
-  ["@markup.strong"] = { fg = "Red" },
+  ["@markup.strong"] = { fg = BRIGHT_GREEN },
   ["@markup.strikethrough"] = { fg = "#AA0000" },
   ["@markup.italic"] = { fg = "Orange" },
   DiagnosticUnnecessary = { bg = "#333333" },
@@ -56,7 +57,7 @@ local light_hls = {
 
 local function set_custom_matches()
   vim.fn.matchadd("CheckMark", "✓")
-  vim.api.nvim_set_hl(0, "CheckMark", { fg = "Green", bold = true })
+  vim.api.nvim_set_hl(0, "CheckMark", { fg = BRIGHT_GREEN, bold = true })
 
   vim.fn.matchadd("CrossMark", "✗")
   vim.api.nvim_set_hl(0, "CrossMark", { fg = "Red", bold = true })
