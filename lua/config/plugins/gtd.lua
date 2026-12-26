@@ -3,6 +3,10 @@ local next_actions_file = vim.env.NEXT_ACTIONS_FILE or "~/notes/next-actions.md"
 
 local function add_to_in_basket()
   vim.ui.input({ prompt = "topic" }, function(input)
+    if input == "" or input == nil then
+      return
+    end
+
     local filename = notes_dir .. "/_in-basket/" .. input:lower():gsub(" ", "-") .. ".md"
     local title = "# " .. input
     vim.fn.writefile({ title }, filename)
